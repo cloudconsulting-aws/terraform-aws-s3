@@ -1,6 +1,6 @@
 # terraform-aws-s3
 
-A Terraform module to provision an AWS S3 bucket with optional versioning and lifecycle configuration.  
+A Terraform module to provision an AWS S3 bucket with optional versioning and lifecycle configuration.
 Developed by **cloudnx**.
 
 ## Features
@@ -20,28 +20,6 @@ module "s3_bucket" {
     enable_lifecycle_configuration = true
 }
 ```
-
-## Variables
-
-| Name                         | Type         | Default   | Description                                      |
-|------------------------------|--------------|-----------|--------------------------------------------------|
-| `bucket_name`                | `string`     | —         | The name of the S3 bucket.                       |
-| `tags`                       | `map(string)`| `{}`      | A map of tags to assign to the bucket.           |
-| `enable_versioning`          | `bool`       | `false`   | Enable versioning for the S3 bucket.             |
-| `enable_lifecycle_configuration` | `bool`   | `false`   | Enable lifecycle configuration for the S3 bucket.|
-
-## Outputs
-
-| Name                          | Description                                   |
-|-------------------------------|-----------------------------------------------|
-| `bucket_id`                   | The name of the S3 bucket                     |
-| `bucket_arn`                  | The ARN of the S3 bucket                      |
-| `bucket_region`               | The AWS region this bucket resides in         |
-| `bucket_domain_name`          | The bucket domain name                        |
-| `bucket_regional_domain_name` | The bucket regional domain name               |
-| `bucket_versioning_enabled`   | Whether versioning is enabled for the bucket  |
-| `bucket_lifecycle_configuration_id` | The ID of the bucket lifecycle configuration |
-
 ## Requirements
 
 - Terraform >= 1.0
@@ -60,3 +38,51 @@ MIT License
 ## Authors
 
 cloudnx
+
+<!-- BEGIN_TF_DOCS -->
+## Requirements
+
+| Name | Version |
+|------|---------|
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >=1.0 |
+| <a name="requirement_aws"></a> [aws](#requirement\_aws) | >= 3.0.0 |
+
+## Providers
+
+| Name | Version |
+|------|---------|
+| <a name="provider_aws"></a> [aws](#provider\_aws) | 6.11.0 |
+
+## Modules
+
+No modules.
+
+## Resources
+
+| Name | Type |
+|------|------|
+| [aws_s3_bucket.main](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket) | resource |
+| [aws_s3_bucket_lifecycle_configuration.main](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_lifecycle_configuration) | resource |
+| [aws_s3_bucket_versioning.main](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_versioning) | resource |
+
+## Inputs
+
+| Name | Description | Type | Default | Required |
+|------|-------------|------|---------|:--------:|
+| <a name="input_bucket_name"></a> [bucket\_name](#input\_bucket\_name) | The name of the S3 bucket. | `string` | n/a | yes |
+| <a name="input_enable_lifecycle_configuration"></a> [enable\_lifecycle\_configuration](#input\_enable\_lifecycle\_configuration) | Enable lifecycle configuration for the S3 bucket. | `bool` | `false` | no |
+| <a name="input_enable_versioning"></a> [enable\_versioning](#input\_enable\_versioning) | Enable versioning for the S3 bucket. | `bool` | `false` | no |
+| <a name="input_tags"></a> [tags](#input\_tags) | A map of tags to assign to the bucket. | `map(string)` | `{}` | no |
+
+## Outputs
+
+| Name | Description |
+|------|-------------|
+| <a name="output_bucket_arn"></a> [bucket\_arn](#output\_bucket\_arn) | The ARN of the S3 bucket |
+| <a name="output_bucket_domain_name"></a> [bucket\_domain\_name](#output\_bucket\_domain\_name) | The bucket domain name |
+| <a name="output_bucket_id"></a> [bucket\_id](#output\_bucket\_id) | The name of the S3 bucket |
+| <a name="output_bucket_lifecycle_configuration_id"></a> [bucket\_lifecycle\_configuration\_id](#output\_bucket\_lifecycle\_configuration\_id) | The ID of the bucket lifecycle configuration |
+| <a name="output_bucket_region"></a> [bucket\_region](#output\_bucket\_region) | The AWS region this bucket resides in |
+| <a name="output_bucket_regional_domain_name"></a> [bucket\_regional\_domain\_name](#output\_bucket\_regional\_domain\_name) | The bucket regional domain name |
+| <a name="output_bucket_versioning_enabled"></a> [bucket\_versioning\_enabled](#output\_bucket\_versioning\_enabled) | Whether versioning is enabled for the bucket |
+<!-- END_TF_DOCS -->
